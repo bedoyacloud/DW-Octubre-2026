@@ -17,3 +17,9 @@ p {
     color: black;
     font-weight: bold;
 }
+
+span {
+    color: black;
+    font-weight: bold;
+    margin: 0 8px;
+}
