@@ -1,0 +1,73 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding-top: 60px;
+}
+
+h2 {
+    margin: 20px 0 10px;
+}
+
+/* Nivel 2: menú fijo */
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: black;
+    color: white;
+    padding: 15px;
+    z-index: 1;
+}
+
+/* Nivel 1: relative */
+.caja {
+    width: 200px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: lightblue;
+    border: 2px solid navy;
+}
+
+.caja-relative {
+    width: 200px;
+    padding: 10px;
+    background-color: lightgreen;
+    border: 2px solid darkgreen;
+    position: relative;
+    left: 20px;
+    top: 10px;
+}
+
+/* Nivel 1: absolute */
+.contenedor {
+    position: relative;
+    height: 200px;
+    background-color: lightgray;
+    border: 2px solid gray;
+}
+
+.caja-absolute {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 10px;
+    background-color: orange;
+}
+
+/* Nivel 2: sticky */
+.zona-sticky {
+    height: 1000px;
+    background-color: whitesmoke;
+}
+
+.titulo-sticky {
+    position: sticky;
+    top: 100px;
+    background-color: yellow;
+}
