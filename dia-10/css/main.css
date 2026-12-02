@@ -39,7 +39,7 @@
     font-size: 1rem;
     padding: 0.5em 1em;
     width: 20vw;
-    height: vh;
+    height: 8vh;
 }
 
 /* ===== EJERCICIO 2 ===== */
@@ -49,8 +49,8 @@
 }
 
 .caja {
-    width: 50vw;
-    font-size: 40px;
+    width: 20vw;
+    font-size: 20px;
     border: 2px solid blue;
 }
 
@@ -70,7 +70,7 @@
 
 .caja-calc {
     width: 30vw;
-    calc(2rem + 5px);
+    padding: calc(2rem + 5px);
     margin-left: calc(10% - 1rem);
     background-color: lightblue;
     border: 2px solid navy;
