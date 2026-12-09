@@ -71,6 +71,42 @@ h1 {
     color: #c9a227;
 }
 
+/* ===== NIVEL 3: VIDEO ===== */
+.pagina-video {
+    background-color: #fdf0f5;
+    color: #7a2e4d;
+    font-family: Georgia, serif;
+    justify-content: center;   /* Centra en vertical */
+    gap: 30px;
+    padding: 20px;
+}
+
+.pagina-video h1 {
+    color: #b03a6b;
+    font-size: 40px;
+    margin-bottom: 0;
+}
+
+.marco-video {
+    width: 100%;
+    max-width: 700px;
+    background-color: white;
+    border: 6px solid #e88aa8;
+    border-radius: 24px;
+    padding: 15px;
+    box-shadow: 0 8px 25px #f0b6c9;
+}
+
+.pagina-video video {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.pagina-video a {
+    color: #b03a6b;
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 600px) {
     .logos {
