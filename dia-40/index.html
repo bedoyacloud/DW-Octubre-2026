@@ -6,7 +6,7 @@
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Arte en Pared · Pósters artísticos</title>
     <meta name="description" content="Pósters artísticos para decorar tu pared. Diseños originales de Arte en Pared.">
-    <link rel="icon" href="images/favicon.png">
+    <link rel="icon" href="images/logo.png">
     <link rel='stylesheet' href='css/main.css'>
     <script src='js/main.js' defer></script>
 </head>
@@ -14,7 +14,7 @@
 <body>
 
     <header class="header">
-        <div class="container" header__container>
+        <div class="container header__container">
 
             <a class ="logo" href="#inicio">
                 <img
@@ -41,9 +41,28 @@
 
     <main> 
 
-        <section class="hero" id="inicio">
-            <h1>Arte en Pared</h1>
-        </section>
+<section class="hero" id="inicio">
+  <div class="container hero__container">
+
+    <div class="hero__texto">
+      <p class="hero__etiqueta">Pósters artísticos</p>
+      <h1 class="hero__titulo">Pon arte en tu pared</h1>
+      <p class="hero__descripcion">
+        Diseños originales, impresos en buena calidad, para que cada
+        rincón de tu casa cuente algo.
+      </p>
+      <div class="hero__acciones">
+        <a class="btn btn--primario" href="#posters">Ver pósters</a>
+        <a class="btn btn--secundario" href="#quienes-somos">Conócenos</a>
+      </div>
+    </div>
+
+    <img class="hero__imagen" src="images/banner.jpg"
+         alt="Pósters colgados en una pared"
+         width="800" height="600">
+
+  </div>
+</section>
 
         <section class="quienes" id="quienes-somos">
             <h2>Quiénes somos</h2>
