@@ -4,7 +4,99 @@
     box-sizing: border-box;
 }
 
+/* FUENTES */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  /* un solo archivo con todos los pesos */
+  font-style: normal;
+}
 
-h1 {
-    color: red
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  /* variable: de 100 a 900 en un solo archivo */
+  font-style: normal;
+}
+
+/* Variables de color y fuente */
+:root {
+    --color-fondo: #faf7f2;
+    --color-texto: #222222;
+    --color-acento: #c8553d;
+    --color-acento-oscuro: #a8432e;
+    --color-blanco: #ffffff;
+    --color-linea: #e6dfd6;
+    --color-gris: #6b6560;
+
+    --fuente: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+    --font-main: "DM Sans", Arial, sans-serif;
+    --font-display: "Fraunces", Georgia, serif;
+}
+
+/* Estilos generales */
+
+html {
+    scroll-behavior: smooth;
+}
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-main);
+    line-height: 1.6;
+}
+
+img {
+    display:block;
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 70px;
+    margin: 0 auto;
+}
+
+/* La cabecera fija */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-blanco);
+    border-bottom: 1px solid var(--color-linea);
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+.nav__list {
+    display: flex;
+    gap: 1.5rem;
+}
+
+section {
+    scroll-margin-top: 4.5rem;
 }
