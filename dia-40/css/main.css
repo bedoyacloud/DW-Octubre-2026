@@ -179,3 +179,45 @@ section {
     height: auto;
     border-radius: 1rem;
 }
+
+/* Section quienes somos */
+.titulo-seccion {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.quienes {
+    padding: 4rem 0;
+    background-color: var(--color-blanco);
+}
+
+.quienes__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.quienes__imagen {
+    width: 100%;
+    height: auto;
+    border-radius: 1rem;
+}
+
+.quienes__texto h3 {
+    margin: 1.5rem 0 0.5rem;
+}
+
+.valores li {
+    padding-left: 1.5rem;
+    margin-bottom: 0.4rem;
+    position: relative;
+}
+
+.valores li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--color-acento);
+    font-weight: 700;
+}
