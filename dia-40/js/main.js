@@ -144,3 +144,14 @@ formulario.addEventListener("submit", (e) => {
     feedback.classList.add("formulario__feedback--error");
   }
 });
+
+/* MOSTRAR / ESCONDER (Leer más) */
+const botonHistoria = document.querySelector("#boton-historia");
+const historiaCompleta = document.querySelector("#historia-completa");
+
+botonHistoria.addEventListener("click", () => {
+  const estabaOculto = historiaCompleta.hidden;
+  historiaCompleta.hidden = !estabaOculto;
+  botonHistoria.textContent = estabaOculto ? "Leer menos" : "Leer más";
+  botonHistoria.setAttribute("aria-expanded", estabaOculto);
+});
