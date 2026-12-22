@@ -1,0 +1,38 @@
+name: Deploy dia-40 a cei-requerimientos.creatuapp.es
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dia-40/**"
+      - ".github/workflows/deploy-dia-40.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-dia-40
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.CEI_DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.CEI_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Desplegar solo dia-40 con rsync
+        run: |
+          # deploy-cei-requerimientos esta limitado por rrsync a
+          # /var/www/cei-requerimientos.creatuapp.es, por eso el destino es "./".
+          rsync -avz --delete \
+            --exclude '*.md' --exclude '.DS_Store' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o StrictHostKeyChecking=yes" \
+            dia-40/ deploy-cei-requerimientos@185.209.229.122:./
