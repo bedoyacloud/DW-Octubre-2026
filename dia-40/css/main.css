@@ -281,6 +281,25 @@ section {
     margin: 0.25rem 0 0.75rem;
 }
 
+/* Menu boton */
+.menu-boton {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-boton__linea {
+    display: block;
+    width: 1.75rem;
+    height: 3px;
+    background-color: var(--color-texto);
+    border-radius: 2px;
+}
+
+
 /* ===== Tablet: hasta 900px ===== */
 @media (max-width: 900px) {
     .posters__rejilla {
@@ -297,6 +316,30 @@ section {
 
     .hero__titulo {
         font-size: 2.25rem;
+    }
+
+        .menu-boton {
+        display: flex;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-blanco);
+        border-bottom: 1px solid var(--color-linea);
+        padding: 1rem 5%;
+    }
+
+    .nav__list {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .header--menu-abierto .nav {
+        display: block;
     }
 }
 
