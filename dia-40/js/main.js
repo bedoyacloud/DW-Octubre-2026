@@ -69,3 +69,78 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") cambiarFoto(-1);
   if (e.key === "ArrowRight") cambiarFoto(1);
 });
+
+/* VALIDACIÓN DEL FORMULARIO DE CONTACTO */
+const formulario = document.querySelector(".formulario");
+const campoNombre = document.querySelector("#nombre");
+const campoEmail = document.querySelector("#email");
+const campoMensaje = document.querySelector("#mensaje");
+const campoArchivo = document.querySelector("#adjunto");
+const feedback = document.querySelector(".formulario__feedback");
+
+const TAMANO_MAXIMO = 900 * 1024; // 900 KB en bytes, igual que el límite de las imágenes
+
+function emailEsValido(valor) {
+  const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return patron.test(valor);
+}
+
+function marcarError(campo) {
+  campo.classList.add("formulario__input--invalido");
+}
+
+function quitarError(campo) {
+  campo.classList.remove("formulario__input--invalido");
+}
+
+formulario.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  let formularioValido = true;
+
+  if (campoNombre.value.trim() === "") {
+    marcarError(campoNombre);
+    formularioValido = false;
+  } else {
+    quitarError(campoNombre);
+  }
+
+  if (campoEmail.value.trim() === "" || !emailEsValido(campoEmail.value.trim())) {
+    marcarError(campoEmail);
+    formularioValido = false;
+  } else {
+    quitarError(campoEmail);
+  }
+
+  if (campoMensaje.value.trim() === "") {
+    marcarError(campoMensaje);
+    formularioValido = false;
+  } else {
+    quitarError(campoMensaje);
+  }
+
+  // Validación del archivo adjunto
+  const archivo = campoArchivo.files[0];
+  if (archivo) {
+    if (!archivo.type.startsWith("image/")) {
+      marcarError(campoArchivo);
+      formularioValido = false;
+    } else if (archivo.size > TAMANO_MAXIMO) {
+      marcarError(campoArchivo);
+      formularioValido = false;
+    } else {
+      quitarError(campoArchivo);
+    }
+  }
+
+  if (formularioValido) {
+    feedback.textContent = "¡Gracias, " + campoNombre.value.trim() + "! Tu mensaje se ha enviado correctamente.";
+    feedback.classList.remove("formulario__feedback--error");
+    feedback.classList.add("formulario__feedback--exito");
+    formulario.reset();
+  } else {
+    feedback.textContent = "Revisa los campos marcados antes de enviar.";
+    feedback.classList.remove("formulario__feedback--exito");
+    feedback.classList.add("formulario__feedback--error");
+  }
+});

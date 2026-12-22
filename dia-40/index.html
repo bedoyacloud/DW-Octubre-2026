@@ -235,11 +235,124 @@
       </section>
 
       <section class="contacto" id="contacto">
-        <h2>Escríbenos</h2>
+        <div class="container contacto__container">
+          <div class="contacto__formulario">
+            <h2 class="titulo-seccion">Escríbenos</h2>
+            <p class="contacto__intro">
+              Cuéntanos qué buscas y te respondemos lo antes posible.
+            </p>
+
+            <form class="formulario" novalidate>
+              <div class="formulario__grupo">
+                <label class="formulario__label" for="nombre">Nombre</label>
+                <input
+                  class="formulario__input"
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  required
+                />
+              </div>
+
+              <div class="formulario__grupo">
+                <label class="formulario__label" for="email"
+                  >Correo electrónico</label
+                >
+                <input
+                  class="formulario__input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                />
+              </div>
+
+              <div class="formulario__grupo">
+                <label class="formulario__label" for="mensaje">Mensaje</label>
+                <textarea
+                  class="formulario__input formulario__input--textarea"
+                  id="mensaje"
+                  name="mensaje"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="formulario__grupo">
+                <label class="formulario__label" for="adjunto"
+                  >Imagen personalizada (opcional)</label
+                >
+                <input
+                  class="formulario__input formulario__input--archivo"
+                  type="file"
+                  id="adjunto"
+                  name="adjunto"
+                  accept="image/*"
+                />
+              </div>
+
+              <button
+                class="btn btn--primario formulario__enviar"
+                type="submit"
+              >
+                Enviar mensaje
+              </button>
+
+              <p class="formulario__feedback" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div class="contacto__info">
+            <h3 class="contacto__info-titulo">Datos de contacto</h3>
+            <ul class="contacto__lista">
+              <li>
+                <span class="contacto__etiqueta">Teléfono</span>
+                <a href="tel:+34600000000">+34 600 000 000</a>
+              </li>
+              <li>
+                <span class="contacto__etiqueta">Email</span>
+                <a href="mailto:hola@arteenpared.com">hola@arteenpared.com</a>
+              </li>
+              <li>
+                <span class="contacto__etiqueta">Horario</span>
+                <span>Martes a sábado, 10:00–14:00 y 17:00–20:00</span>
+              </li>
+            </ul>
+
+            <div class="contacto__redes">
+              <a class="contacto__red" href="#" aria-label="Instagram"
+                >Instagram</a
+              >
+              <a class="contacto__red" href="#" aria-label="Facebook"
+                >Facebook</a
+              >
+              <a class="contacto__red" href="#" aria-label="Pinterest"
+                >Pinterest</a
+              >
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="ubicacion" id="ubicacion">
-        <h2>Dónde estamos</h2>
+        <div class="container">
+          <h2 class="titulo-seccion">Dónde estamos</h2>
+          <p class="ubicacion__direccion">
+            Mercado de Artesanos, Calle Feria 12, 41002 Sevilla
+          </p>
+
+          <div class="ubicacion__mapa">
+            <iframe
+              src="https://www.google.com/maps?q=Sevilla,Spain&output=embed"
+              width="100%"
+              height="400"
+              style="border: 0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Ubicación de Arte en Pared"
+            ></iframe>
+          </div>
+        </div>
       </section>
     </main>
 

@@ -365,6 +365,144 @@ section {
     right: 1rem;
 }
 
+/* Contacto */
+.contacto {
+    padding: 4rem 0;
+    background-color: var(--color-blanco);
+}
+
+.contacto__container {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.contacto__intro {
+    color: var(--color-gris);
+    margin-bottom: 1.5rem;
+}
+
+.formulario__grupo {
+    margin-bottom: 1.25rem;
+}
+
+.formulario__label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.formulario__input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-linea);
+    border-radius: 0.5rem;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    background-color: var(--color-fondo);
+}
+
+.formulario__input:focus {
+    outline: none;
+    border-color: var(--color-acento);
+}
+
+.formulario__input--textarea {
+    resize: vertical;
+}
+
+.formulario__input--archivo {
+    padding: 0.5rem;
+    background-color: transparent;
+}
+
+.formulario__enviar {
+    border: none;
+}
+
+.formulario__feedback {
+    margin-top: 1rem;
+    font-weight: 600;
+}
+
+.contacto__info-titulo {
+    margin-bottom: 1rem;
+}
+
+.contacto__lista li {
+    margin-bottom: 1rem;
+}
+
+.contacto__etiqueta {
+    display: block;
+    color: var(--color-gris);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.contacto__redes {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.contacto__red {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--color-linea);
+    border-radius: 50rem;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.contacto__red:hover {
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    border-color: var(--color-acento);
+}
+
+/* Ubicación */
+.ubicacion {
+    padding: 4rem 0;
+}
+
+.ubicacion__direccion {
+    color: var(--color-gris);
+    margin-bottom: 1.5rem;
+}
+
+.ubicacion__mapa {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--color-linea);
+}
+
+.ubicacion__mapa iframe {
+    display: block;
+}
+
+/* formulario */
+.formulario__input--invalido {
+    border-color: #c0392b;
+}
+
+.formulario__feedback--exito {
+    color: #2e7d32;
+}
+
+.formulario__feedback--error {
+    color: #c0392b;
+}
+
+/* Responsive: contacto en móvil */
+@media (max-width: 768px) {
+    .contacto__container {
+        grid-template-columns: 1fr;
+    }
+}
+
 
 /* ===== Tablet: hasta 900px ===== */
 @media (max-width: 900px) {
